@@ -162,9 +162,10 @@ export function Navigation() {
       </nav>
 
       {/* Portrait: Mobile drawer menu (for settings/logout) */}
-      <div className="md:hidden">
-        <div className="fixed inset-0 z-50 bg-[rgba(6,13,31,0.95)] animate-fade-in" onClick={() => setMobileMenuOpen(false)}>
-          <div className="absolute right-0 top-0 h-full w-full max-w-sm bg-[var(--color-bg-card)] border-l border-[var(--color-border)] p-6 animate-slide-in">
+      {mobileMenuOpen && (
+        <div className="md:hidden">
+          <div className="fixed inset-0 z-50 bg-[rgba(6,13,31,0.95)] animate-fade-in" onClick={() => setMobileMenuOpen(false)}>
+            <div className="absolute right-0 top-0 h-full w-full max-w-sm bg-[var(--color-bg-card)] border-l border-[var(--color-border)] p-6 animate-slide-in">
             <div className="flex items-center justify-between mb-6">
               <Link href="/pos" className="flex items-center gap-2" aria-label="Koino POS">
                 <KoiLogo size={28} variant="dark" />
@@ -246,6 +247,7 @@ export function Navigation() {
           </div>
         </div>
       </div>
+      )}
 
       <style jsx>{`
         @keyframes slide-in {

@@ -7,6 +7,7 @@ import { KoiLogo, Button, LilyPadField } from "@/components";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Zap, Palette, Shield, ArrowRight } from "lucide-react";
+import { SignInButton, SignUpButton } from "@clerk/nextjs";
 
 export default function Home() {
   const { user, loading, signInDemo } = useAuth();
@@ -59,12 +60,16 @@ export default function Home() {
             <span className="font-semibold text-lg text-[var(--color-fg)] tracking-tight">Koino</span>
           </Link>
           <nav className="flex items-center gap-2">
-            <Link href="/login" className="btn btn-ghost text-sm">
-              {t("common.signIn")}
-            </Link>
-            <Link href="/login" className="btn btn-primary text-sm">
-              {t("landing.cta.primary")}
-            </Link>
+            <SignInButton mode="modal">
+              <Button variant="ghost" size="sm">
+                {t("common.signIn")}
+              </Button>
+            </SignInButton>
+            <SignUpButton mode="modal">
+              <Button variant="primary" size="sm">
+                {t("landing.cta.primary")}
+              </Button>
+            </SignUpButton>
           </nav>
         </div>
       </header>
