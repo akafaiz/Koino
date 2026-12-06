@@ -53,6 +53,7 @@ export default function Home() {
         else if (action === "profit") router.push("/laporan");
       }} />
       
+      {/* Landscape header */}
       <header className="landscape:flex portrait:hidden relative z-10 fixed top-0 left-0 right-0 px-6 py-4 backdrop-blur-sm bg-[rgba(10,25,49,0.8)] border-b border-[var(--color-border)]">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3" aria-label="Koino Home">
@@ -67,6 +68,28 @@ export default function Home() {
             </SignInButton>
             <SignUpButton mode="modal">
               <Button variant="primary" size="sm">
+                {t("landing.cta.primary")}
+              </Button>
+            </SignUpButton>
+          </nav>
+        </div>
+      </header>
+
+      {/* Portrait header */}
+      <header className="portrait:flex landscape:hidden relative z-10 fixed top-0 left-0 right-0 px-4 py-3 backdrop-blur-sm bg-[rgba(10,25,49,0.9)] border-b border-[var(--color-border)]">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <Link href="/" className="flex items-center gap-2" aria-label="Koino Home">
+            <KoiLogo size={28} variant="dark" />
+            <span className="font-semibold text-base text-[var(--color-fg)] tracking-tight">Koino</span>
+          </Link>
+          <nav className="flex items-center gap-1.5">
+            <SignInButton mode="modal">
+              <Button variant="ghost" size="sm" className="px-3 py-1.5 text-xs">
+                {t("common.signIn")}
+              </Button>
+            </SignInButton>
+            <SignUpButton mode="modal">
+              <Button variant="primary" size="sm" className="px-3 py-1.5 text-xs">
                 {t("landing.cta.primary")}
               </Button>
             </SignUpButton>
@@ -95,12 +118,12 @@ export default function Home() {
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
-            <Link href="/login">
+            <SignInButton mode="modal">
               <Button size="lg" className="w-full sm:w-auto min-w-[180px] landscape:min-w-[200px]">
                 {t("landing.cta.primary")}
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
-            </Link>
+            </SignInButton>
             <button
               onClick={handleDemoLogin}
               className="btn btn-cyan w-full sm:w-auto min-w-[200px] landscape:min-w-[220px] animate-in stagger-6"
